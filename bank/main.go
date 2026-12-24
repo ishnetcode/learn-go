@@ -1,6 +1,9 @@
 package main // every executable Go program lives in package main
 
-import "fmt" // fmt gives us functions for printing to the console
+import (
+	"fmt"
+	"errors"
+	) // fmt gives us functions for printing to the console
 
 // type ... struct defines a new struct type: a grouping of named fields.
 // Account has two fields: Owner (a string) and Balance (a float64).
@@ -17,6 +20,15 @@ func (a *Account) Deposit(amount float64) {
 	a.Balance += amount // dereference the pointer implicitly and add amount to Balance
 }
 
+func (a Account) Withdraw(amount float64) error {
+	if a.Balance < amount {
+		return errors.New("insufficient funds")
+	}
+
+	a.Balance -= amount
+	return nil
+}
+
 // main is the entry point: Go runs this function automatically when the program starts.
 func main() {
 	// create an Account value using a struct literal, setting Owner and Balance by name
@@ -25,6 +37,18 @@ func main() {
 	// call the Deposit method on acc; Go automatically takes acc's address (&acc)
 	// to match Deposit's pointer receiver
 	acc.Deposit(50)
+
+	if err := acc.Withdraw(500); err != nil {
+		fmt.Println("Error:", err)
+	}
+
+	if err := acc.Withdraw(30); err != nil {
+		fmt.Println("Error:", err)
+	}
+
+	if err := acc.Withdraw(50); err != nil {
+		fmt.Println("Error:", err)
+	}
 
 	fmt.Println(acc.Balance) // print the updated balance (150) to the console
 }
