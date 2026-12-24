@@ -1,5 +1,4 @@
 # learn-go
-# learn-go
 
 Small programs I'm writing while learning Go.
 
